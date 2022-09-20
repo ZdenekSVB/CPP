@@ -16,3 +16,4 @@ int main() { //hlavní metoda (při spuštění provede se jako první)
         std::cout << "You " + name + " are an under-age who is " << age << " years old"<< std::endl;
     }
 }
+// Ahoj
