@@ -1,3 +1,0 @@
-C:/Users/zdene/Documents/zoozs2022_xsvobo12/untitled/cmake-build-debug/CMakeFiles/untitled.dir
-C:/Users/zdene/Documents/zoozs2022_xsvobo12/untitled/cmake-build-debug/CMakeFiles/edit_cache.dir
-C:/Users/zdene/Documents/zoozs2022_xsvobo12/untitled/cmake-build-debug/CMakeFiles/rebuild_cache.dir
