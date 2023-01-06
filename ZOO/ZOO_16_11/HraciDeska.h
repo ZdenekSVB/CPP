@@ -6,6 +6,9 @@
 #define ZOO_16_11_HRACIDESKA_H
 #include<vector>
 #include "HraciPole.h"
+#include<math.h>
+#include<vector>
+#include<time.h>
 
 class HraciDeska {
 private:

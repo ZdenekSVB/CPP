@@ -3,14 +3,24 @@
 //
 
 #include "HraciDeska.h"
-#include<vector>
+
 
 
 HraciDeska::HraciDeska(HraciPole* planeta,HraciPole* prostor){
+    srand(time(NULL));
     int r = 0;
+    int size = 3;//3x3
+    std::vector<HraciPole *> empty;
+
+    for (int i = 0; i <size ; ++i) {
+        empty.push_back(prostor);
+    }
+    for (int i = 0; i < size; ++i) {
+        m_deska.push_back(empty);
+    }
     for (int i = 0; i <3 ; ++i) {
-        r = rand()%2;
         for (int j = 0; j <3 ; ++j) {
+            r = rand()%2;
             if(r==1){
                 m_deska.at(i).at(j)=planeta;
             }
@@ -36,7 +46,7 @@ HraciPole* HraciDeska::getHraciPole(int x,int y) {
 void HraciDeska::vypis(){
     for(std::vector<HraciPole*> pom:m_deska){
         for(HraciPole* pole:pom){
-            std::cout<<pole->getPopis();
+            std::cout<<pole->getPopis()<<" ";
         }
         std::cout<<std::endl;
     }
