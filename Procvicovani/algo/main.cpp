@@ -9,7 +9,7 @@ Na standardním vstupu se nacházejí tyto udaje o pracovnících velké organiz
 
 Vypište na standardní výstup seznam pracovišť s průměrnými platy jejich zaměstnanců.
 množství údajů není známo
- */
+
 
 struct pracovnik {
     std::string id;
@@ -133,43 +133,9 @@ int main() {
     PridejPracoviste(pracoviste1);
     VypisStrukturyFirmy(pracoviste1);
 
-/*
-    pracovnik *pracovnik1 = new pracovnik();
-    pracovnik *pracovnik2 = new pracovnik();
-    pracovnik *pracovnik3 = new pracovnik();
-    pracoviste *pracoviste1 = new pracoviste();
-
-    pracovnik *pracovnik4 = new pracovnik();
-    pracovnik *pracovnik5 = new pracovnik();
-    pracoviste *pracoviste2 = new pracoviste();
-    pracovnik1->id = "1";
-    pracovnik1->plat = 100;
-    pracovnik2->id = "2";
-    pracovnik2->plat = 200;
-    pracovnik3->id = "3";
-    pracovnik3->plat = 300;
-
-    pracoviste1->cisloPracoviste = 1;
-    pracoviste1->dalsi = pracoviste2;
-    pracoviste1->prvni = pracovnik1;
-    pracovnik1->dalsi = pracovnik2;
-    pracovnik2->dalsi = pracovnik3;
-
-    pracovnik4->id = "4";
-    pracovnik4->plat = 400;
-    pracovnik5->id = "5";
-    pracovnik5->plat = 500;
-
-    pracoviste2->cisloPracoviste = 2;
-    pracoviste2->prvni = pracovnik4;
-    pracovnik4->dalsi = pracovnik5;
-
-    pracoviste *pompracoviste = new pracoviste();
-    pompracoviste = pracoviste1;
-    VypisStrukturyFirmy(pompracoviste);
-*/
     return 0;
 }
+*/
 
 /*
 2.
@@ -179,20 +145,101 @@ Na vstupu jsou dvě čísla: hodnota x a hodnota e.Vypočtěte hodnotu funkce si
  Kromě výsledku na standardní výstup vypiště také zprávu o tom
  ,kolik členů bylo potřeba vypočítat, aby bylo dosaženo požadované přesnosti
  */
+/*
+int main(){
+
+    return 0;
+}
+*/
 
 /*
 3.
  Vsutpní data jsou tvořena dvojicemi udaju o cenach určite akcie na burze. Vše je umístěno v textovém souboru
  ,jehož jmeno je zadano jako první parametr z přikazového řádku (nebude-li paramentr zadán, nebo bude nesprváný
- ,program nebude dělat nic). V souboru je vždy zadanáno datum (jako 8 znakový řezězc )
+ ,program nebude dělat nic). V souboru je vždy zadanáno datum (jako 8 znakový řetězec )
  a za ním uzavírací cena daného obchodínho dne (desetinné čislo. Misto poslední dvojice je pouze jeden řetězec s hodnotou "--" vypište na standardní vystup datum
  ,kdy došlo k největšímu poklesu ceny akcie proti předchozímu obchodnímu dni(Pozn.: hodnoceno bude pouze řešení bez použítí pole)
+*/
+/*
+#include<fstream>
+
+int main(int argc, char *arg[]) {
+    std::string datum;
+    float cena;
+    std::string predchoziDatum;
+    float predchoziCena;
+    std::string maxDatum;
+    float maxCena = 0;
+    if (argc < 1) {
+        std::ifstream soubor(arg[1]);
+        if (soubor.is_open()) {
+            while (!soubor.eof()) {
+                soubor >> datum;
+                if (datum != "--") {
+                    soubor >> cena;
+                }
+                predchoziCena = cena;
+                predchoziDatum = datum;
+                while (datum != "--") {
+                    soubor >> datum;
+                    if (datum != "--") {
+                        soubor >> cena;
+                    }
+                    if (predchoziCena - cena > maxCena) {
+                        maxCena = predchoziCena - cena;
+                        maxDatum = "Nejvetsi pokles mezi " + predchoziDatum + " a " + datum;
+                    }
+
+                    predchoziCena=cena;
+                    predchoziDatum=datum;
+                }
+            }
+        }
+    }
+    return 0;
+}
 */
 
 /*
 4.
- Na standarním vstupu se nacháze nezmáný počet znaků o zboží ve skladu. Záznam o zboží obsahuje identifikaci (řetězec)
- , počet kusu(nezaporné celel čislo) a cenu za kus(desetinné číslo). Využitím binarního uspořadaného stromu tyto záznamy seřaďte podle poštu kusů
+ Na standarním vstupu se nachází nezmáný počet znaků o zboží ve skladu. Záznam o zboží obsahuje identifikaci (řetězec)
+ , počet kusu(nezaporné cele čislo) a cenu za kus(desetinné číslo). Využitím binarního uspořadaného stromu tyto záznamy seřaďte podle počtu kusů
  a vypište je na standardní výstup do přehledného seznamu (udaje budou zarovnavany pod sebou)
  */
+
+struct zbozi {
+    std::string id;
+    unsigned int pocet;
+    float cena;
+    zbozi *vlevo;
+    zbozi *vpravo;
+};
+
+void PridejZbozi(zbozi *&strom, zbozi *novy) {
+    if (strom == NULL) {
+        strom = novy;
+    } else {
+        while (strom == NULL) {
+            if (strom->pocet > novy->pocet) {
+                strom=strom->vlevo;
+            } else {
+                strom=strom->vpravo;
+            }
+        }
+        strom=novy;
+    }
+}
+void vypisZbozi(zbozi *&strom){
+    if(strom->vlevo!=NULL){
+        vypisZbozi(strom->vlevo);
+    }
+    if(strom->vpravo!=NULL){
+        vypisZbozi(strom->vpravo);
+    }
+    std::cout<<"| ID: "<<strom->id<<"| Cena "<<strom->cena<<"| Pocet: "<<strom->pocet<<" |"<<std::endl;
+}
+int main() {
+
+    return 0;
+}
 
