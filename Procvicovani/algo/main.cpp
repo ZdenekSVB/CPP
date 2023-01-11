@@ -9,7 +9,7 @@ Na standardním vstupu se nacházejí tyto udaje o pracovnících velké organiz
 
 Vypište na standardní výstup seznam pracovišť s průměrnými platy jejich zaměstnanců.
 množství údajů není známo
-
+*/
 
 struct pracovnik {
     std::string id;
@@ -135,7 +135,6 @@ int main() {
 
     return 0;
 }
-*/
 
 /*
 2.
@@ -202,10 +201,60 @@ int main(int argc, char *arg[]) {
 
 /*
 4.
- Na standarním vstupu se nachází nezmáný počet znaků o zboží ve skladu. Záznam o zboží obsahuje identifikaci (řetězec)
+ Na standarním vstupu se nachází neznámý počet znaků o zboží ve skladu. Záznam o zboží obsahuje identifikaci (řetězec)
  , počet kusu(nezaporné cele čislo) a cenu za kus(desetinné číslo). Využitím binarního uspořadaného stromu tyto záznamy seřaďte podle počtu kusů
  a vypište je na standardní výstup do přehledného seznamu (udaje budou zarovnavany pod sebou)
- */
+ *//*
+struct zbozi {
+    std::string id;
+    unsigned int pocet;
+    float cena;
+    zbozi *leva;
+    zbozi *prava;
+};
+
+void PridejZbozi(zbozi *&sklad) {
+    if (sklad == NULL) {
+        zbozi *pom = new zbozi();
+        std::cin >> pom->id;
+        std::cin >> pom->pocet;
+        std::cin >> pom->cena;
+        sklad = pom;
+    } else {
+        zbozi *pom = new zbozi();
+        std::cin >> pom->id;
+        std::cin >> pom->pocet;
+        std::cin >> pom->cena;
+        while (sklad != NULL) {
+            if (sklad->pocet > pom->pocet) {
+                sklad = sklad->leva;
+            } else {
+                sklad = sklad->prava;
+            }
+        }
+        if (sklad->pocet > pom->pocet) {
+            sklad->leva = pom;
+        } else {
+            sklad->prava = pom;
+        }
+    }
+}
+void VypisZbozi(zbozi* &sklad){
+    if(sklad->leva!=NULL){
+    VypisZbozi(sklad->leva);
+    }
+    if(sklad->prava!=NULL) {
+        VypisZbozi(sklad->prava);
+    }
+
+    std::cout<<sklad->id;std::cout<<sklad->pocet;std::cout<<sklad->cena;
+}
+int main() {
+    return 0;
+}
+
+*/
+/*
 
 struct zbozi {
     std::string id;
@@ -238,8 +287,4 @@ void vypisZbozi(zbozi *&strom){
     }
     std::cout<<"| ID: "<<strom->id<<"| Cena "<<strom->cena<<"| Pocet: "<<strom->pocet<<" |"<<std::endl;
 }
-int main() {
-
-    return 0;
-}
-
+ */
